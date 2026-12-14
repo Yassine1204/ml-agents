@@ -95,3 +95,11 @@ coverage.xml
 /htmlcov/
 
 **/UserSettings/*
+
+
+# Pipeline files that are different on each machine
+/launcher/machine.json
+/launcher/run_plan.csv
+/logs/
+/results_archive/
+/config/poca/runs/

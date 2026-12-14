@@ -1,0 +1,10 @@
+{
+    "base_yaml": "config/poca/PushBlockCollab.yaml",
+    "build": "C:/Users/Main/Documents/TrackA/UnityEnvironment.exe",
+    "owner": "#",
+    "cpu_model": "#",
+    "cpu_cores": 0,
+    "ram_gb": 0,
+    "gpu": "#"
+
+}
