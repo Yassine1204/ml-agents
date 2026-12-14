@@ -12,8 +12,8 @@ Team:
 
 Research Questions:
 1. How accurately can machine learning models predict the outcomes of deep reinforcement learning algorithms in multi-agent settings, based on their hyperparameters and hardware?
-2. How many training episodes (or how much training time) are required for cooperating agents to consistently push the block to the goal within a defined time limit?
-3. Does the number of independent machine learning agents affect their performance when attempting to complete a task that requires collaboration? 
+2. Within a training budget of 10 million steps, how many steps do cooperating agents need to consistently push the block to the goal, and what share of runs never reach that point within the budget?
+3. How much of the variation in training outcomes between runs with identical hyperparameters is explained by the random seed, compared with the variation caused by the hyperparameters themselves
 
 
 
