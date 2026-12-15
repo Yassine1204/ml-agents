@@ -74,20 +74,69 @@ def write_yaml(run, base_yaml, out_dir): #This function will take the standard Y
     
     return out_path
 
+def saved_steps(run_dir): #returns how many steps this run has taken.
+    status_file = run_dir/"run_logs"/"training_status.json"  #This is the file where we can find the amount of steps that are already completed
+    if not status_file.exists(): #It is needed to decide whether this run needs extending or not. If under 10M, yes. If above 10M, no.
+        return None #This will be returned if there is no file, because that means this run wasn't done yet, so there is nothing to extend
+    
+    with open(status_file) as f: #we open the file, and turn it into python dictionary
+        status = json.load(f)
 
-def build_command(run, yaml_path, exe, log_path): #Here we make the command that we earlier had to type out by hand each time.
-    return [
+    try: #Now we go down that python dictionary, searching for what we need. The amount of steps already completed
+        return status[BEHAVIOR]["final_checkpoint"]["steps"]
+    except KeyError:
+        return None
+
+#Following function is a protection against resuming a run with different parameters
+def saved_differences(run, run_dir):#run is the new one, run_dir is the folder of the old one. We want to compare the two to make sure they are the same when we extend
+    with open(run_dir / "configuration.yaml") as f:
+        cfg = yaml.safe_load(f) #old file turns into python dictionary
+
+    saved = { #We're just going into the file here and take what we need
+        "learning_rate": cfg["behaviors"][BEHAVIOR]["hyperparameters"]["learning_rate"],
+        "batch_size": cfg["behaviors"][BEHAVIOR]["hyperparameters"]["batch_size"], 
+        "hidden_units": cfg["behaviors"][BEHAVIOR]["network_settings"]["hidden_units"],
+        "num_layers": cfg["behaviors"][BEHAVIOR]["network_settings"]["num_layers"],
+        "seed": cfg["env_settings"]["seed"],
+        }
+
+    differences = []
+
+    for name, saved_value in saved.items(): #name is the name of the label and saved_value is the value that name holds
+        plan_value = run[name] #stores the value the new run has
+        difference = abs(saved_value - plan_value) #Calculutes difference
+
+        if difference > 1e-12: #If difference exceeds, we add it to the list differences
+            message = f"There is a difference. {name}: saved={saved_value} plan={plan_value}"
+            differences.append(message)
+
+    return differences
+
+
+
+
+def build_command(run, yaml_path, exe, log_path, resume=False): #Here we make the command that we earlier had to type out by hand each time.
+    command = [ #We start assembling the command
         "mlagents-learn" , str(yaml_path),
         f"--run-id={run['run_id']}",
         f"--env={exe}",
         f"--seed={run['seed']}",
-        "--env-args", "-logFile", str(log_path), #log path logs the run and we can consult it if something goes wrong to see what went wrong
     ]
+
+    if resume: #We need to do launcher/launch.py --extend --run in the terminal to start the data gathering pipeline for this to be true
+        command.append("--resume") #We're adding the option in the pipeline to resume a run
+
+    command += ["--env-args", "-logFile", str(log_path)] #log path logs the run and we can consult it if something goes wrong to see what went wrong
+    return command
+
+
+
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", action="store_true")
+    parser.add_argument("--extend", action="store_true")
     args = parser.parse_args()
 
     plan_file = "launcher/run_plan.csv" #where it all starts
@@ -141,21 +190,41 @@ def main():
     try:
         for run in runs:
             run_id = run["run_id"]
-            if(results_dir / run_id).exists(): #check if run already done. If yes we are going to ignore it
-                skipped.append(run_id)
-                print(f"Skip {run_id} because it already exists in the result folder")
-                continue #skip this run in loop
+            
+            run_dir = results_dir/run_id
+            resume = False
+            if run_dir.exists(): 
+                steps = saved_steps(run_dir) if args.extend else None #steps is only saved_steps if we did --extend in the command. Without it, steps = None, and then run will be skipped
+                if steps is None or steps >= run["max_steps"]: #If run is already extended, we will add it to skip
+                    skipped.append(run_id)
+                    print(f"Skip {run_id} because it already exists in the results folder and it is either finished, or you didn't do --extend.")
+                    continue #skip this whole iteration
+
+                differences = saved_differences(run, run_dir)
+                if differences: #If there are differences, and it is not 0, add to failed
+                    failed.append(run_id) 
+                    print(f"Didn't run {run_id}, the plan didn't match the saved run: {differences}")
+                    continue
+
+                resume = True #If the directory exists, and max_steps hasn't been passed, nor are there differences, we can go extend
+                print(f"Resume {run_id} from {steps} to {run['max_steps']}")
+
+
+
+
 
             yaml_path = write_yaml(run, base_yaml, yaml_dir) #makes and returns the path to the special version yaml for this particular run
             logs_dir.mkdir(parents=True, exist_ok=True)
             log_path = (logs_dir / f"{run_id}.log").resolve() #resolve gives full address, which is needed for Unity build which starts from its own folder
 
-            command = build_command(run, yaml_path, exe, log_path)
+
+
+            command = build_command(run, yaml_path, exe, log_path, resume)
 
             print(f"{run_id}")
 
             if args.run: #real run
-                code = subprocess.run(command).returncode #starts the run
+                code = subprocess.run(command).returncode #starts the run and waits until done
                 if code != 0:
                     failed.append(run_id)
                 else:

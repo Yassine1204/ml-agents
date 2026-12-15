@@ -1,0 +1,11 @@
+{
+    "readme": "Copy this file to machine.json and fill in your own values. cpu_cores is the amount of physical cores and ram_gb is the amount of installed RAM in GB",
+    "base_yaml": "config/poca/PushBlockCollab.yaml",
+    "build": "C:/PATH/TO/YOUR/UnityEnvironment.exe",
+    "owner": "YOUR NAME",
+    "cpu_model": "YOUR CPU NAME",
+    "cpu_cores": 0,
+    "ram_gb": 0,
+    "gpu": "YOUR GPU NAME"
+
+}
