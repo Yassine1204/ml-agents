@@ -194,10 +194,10 @@ def main():
             run_dir = results_dir/run_id
             resume = False
             if run_dir.exists(): 
-                steps = saved_steps(run_dir) if args.extend else None #steps is only saved_steps if we did --extend in the command. Without it, steps = 0, and then run will be skipped
+                steps = saved_steps(run_dir) if args.extend else None #steps is only saved_steps if we did --extend in the command. Without it, steps = None, and then run will be skipped
                 if steps is None or steps >= run["max_steps"]: #If run is already extended, we will add it to skip
                     skipped.append(run_id)
-                    print(f"Skip {run_id} because it already exists in the results folder and is already done.")
+                    print(f"Skip {run_id} because it already exists in the results folder and it is either finished, or you didn't do --extend.")
                     continue #skip this whole iteration
 
                 differences = saved_differences(run, run_dir)
