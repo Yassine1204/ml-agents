@@ -74,6 +74,19 @@ def write_yaml(run, base_yaml, out_dir): #This function will take the standard Y
     
     return out_path
 
+def saved_steps(run_dir):
+    status_file = run_dir/"run_logs"/"training_status.json"  #This is the file where we can find the amount of steps that are already completed
+    if not status_file.exists(): #It is needed to decide whether this run needs extending or not. If under 10M, yes. If above 10M, no.
+        return None #This will be returned if there is no file, because that means this run wasn't done yet, so there is nothing to extend
+    
+    with open(status_file) as f: #we open the file, and turn it into python dictionary
+        status = json.load(f)
+
+    try: #Now we go down that python dictionary, searching for what we need. The amount of steps already completed
+        return status[BEHAVIOR]["final_checkpoint"]["steps"]
+    except KeyError:
+        return None
+
 
 def build_command(run, yaml_path, exe, log_path): #Here we make the command that we earlier had to type out by hand each time.
     return [
