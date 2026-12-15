@@ -93,9 +93,9 @@ def saved_differences(run, run_dir):#run is the new one, run_dir is the folder o
         cfg = yaml.safe_load(f) #old file turns into python dictionary
 
     saved = { #We're just going into the file here and take what we need
-        "learning_rate": cfg["behaviors"][BEHAVIOR]["hyperparameters"]["learning rate"],
+        "learning_rate": cfg["behaviors"][BEHAVIOR]["hyperparameters"]["learning_rate"],
         "batch_size": cfg["behaviors"][BEHAVIOR]["hyperparameters"]["batch_size"], 
-        "hidden_units": cfg["behaviors"][BEHAVIOR]["network_settings"][hidden_units],
+        "hidden_units": cfg["behaviors"][BEHAVIOR]["network_settings"]["hidden_units"],
         "num_layers": cfg["behaviors"][BEHAVIOR]["network_settings"]["num_layers"],
         "seed": cfg["env_settings"]["seed"],
         }
@@ -115,23 +115,28 @@ def saved_differences(run, run_dir):#run is the new one, run_dir is the folder o
 
 
 
-    
-
-
-
-def build_command(run, yaml_path, exe, log_path): #Here we make the command that we earlier had to type out by hand each time.
-    return [
+def build_command(run, yaml_path, exe, log_path, resume=False): #Here we make the command that we earlier had to type out by hand each time.
+    command = [ #We start assembling the command
         "mlagents-learn" , str(yaml_path),
         f"--run-id={run['run_id']}",
         f"--env={exe}",
         f"--seed={run['seed']}",
-        "--env-args", "-logFile", str(log_path), #log path logs the run and we can consult it if something goes wrong to see what went wrong
     ]
+
+    if resume: #We need to do launcher/launch.py --extend --run in the terminal to start the data gathering pipeline for this to be true
+        command.append("--resume") #We're adding the option in the pipeline to resume a run
+
+    command += ["--env-args", "-logFile", str(log_path)] #log path logs the run and we can consult it if something goes wrong to see what went wrong
+    return command
+
+
+
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", action="store_true")
+    parser.add_argument("--extend", action="store_true")
     args = parser.parse_args()
 
     plan_file = "launcher/run_plan.csv" #where it all starts
@@ -185,21 +190,41 @@ def main():
     try:
         for run in runs:
             run_id = run["run_id"]
-            if(results_dir / run_id).exists(): #check if run already done. If yes we are going to ignore it
-                skipped.append(run_id)
-                print(f"Skip {run_id} because it already exists in the result folder")
-                continue #skip this run in loop
+            
+            run_dir = results_dir/run_id
+            resume = False
+            if run_dir.exists(): 
+                steps = saved_steps(run_dir) if args.extend else None #steps is only saved_steps if we did --extend in the command. Without it, steps = 0, and then run will be skipped
+                if steps is None or steps >= run["max_steps"]: #If run is already extended, we will add it to skip
+                    skipped.append(run_id)
+                    print(f"Skip {run_id} because it already exists in the results folder and is already done.")
+                    continue #skip this whole iteration
+
+                differences = saved_differences(run, run_dir)
+                if differences: #If there are differences, and it is not 0, add to failed
+                    failed.append(run_id) 
+                    print(f"Didn't run {run_id}, the plan didn't match the saved run: {differences}")
+                    continue
+
+                resume = True #If the directory exists, and max_steps hasn't been passed, nor are there differences, we can go extend
+                print(f"Resume {run_id} from {steps} to {run['max_steps']}")
+
+
+
+
 
             yaml_path = write_yaml(run, base_yaml, yaml_dir) #makes and returns the path to the special version yaml for this particular run
             logs_dir.mkdir(parents=True, exist_ok=True)
             log_path = (logs_dir / f"{run_id}.log").resolve() #resolve gives full address, which is needed for Unity build which starts from its own folder
 
-            command = build_command(run, yaml_path, exe, log_path)
+
+
+            command = build_command(run, yaml_path, exe, log_path, resume)
 
             print(f"{run_id}")
 
             if args.run: #real run
-                code = subprocess.run(command).returncode #starts the run
+                code = subprocess.run(command).returncode #starts the run and waits until done
                 if code != 0:
                     failed.append(run_id)
                 else:
