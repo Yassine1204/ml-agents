@@ -16,7 +16,15 @@ BEHAVIOR = "PushBlockCollab"
 ARENA = "original"  #The bigger fields are done manually
 
 THRESHOLD_TAG = "Custom/BlocksScoredFraction"
-THRESHOLD_VALUE = 0.5  #Currently, but we will change it later after having seen the outcome of the runs
+THRESHOLD_VALUE = 0.5  
+
+CHECKPOINT_STEPS = [1000000, 2000000, 3000000, 4000000, 5000000, 6000000, 7000000, 8000000, 9000000, 10000000]
+CHECKPOINT_TAGS = { #which graphs in tensorboard to read for checkpoints
+    "reward": "Environment/Group Cumulative Reward",
+    "blocks": "Custom/BlocksScoredFraction",
+    "success": "Custom/Success"
+}
+CHECKPOINT_WINDOW = 500000 #This is to smooth the noise, because reading one specific spot will be noisy. So we take the average from 500k steps before
 
 
 CURVES = { #This here shows us which graph in the tensorboard to read the output variable off from. It will just look at the last value and put that in the dataset
@@ -72,33 +80,50 @@ def collect_run(run_id, hardware):
     #Just a couple more paths stored to make it easier to do checks 
     config_file = run_dir / "configuration.yaml"
     status_file = run_dir / "run_logs" / "training_status.json"
-    timers_file = run_dir / "run_logs" / "timers.json"
-    if not (config_file.exists() and status_file.exists() and timers_file.exists()):
-        return None, "run did not finish because files are missing in the results folder)"
+    if not (config_file.exists() and status_file.exists()):
+        return None, "Something went wrong. Run probably did not finish because files are missing in the results folder"
 
 
     with open(config_file) as f:
-        cfg = yaml.safe_load(f)
-    b = cfg["behaviors"][BEHAVIOR]
+        cfg = yaml.safe_load(f) #turns into python dictionary
+    b = cfg["behaviors"][BEHAVIOR] #So we can read max_steps of settings file
 
     with open(status_file) as f:
         status = json.load(f)
     try:
         steps_completed = status[BEHAVIOR]["final_checkpoint"]["steps"]
     except KeyError:
-        return None, "run did not finish (no final checkpoint)"
+        return None, "run did not finish"
     if steps_completed < b["max_steps"]:
-        return None, f"stopped early at {steps_completed} of {b['max_steps']} steps"
-
-    with open(timers_file) as f:
-        meta = json.load(f)["metadata"]
-    wall_min = (float(meta["end_time_seconds"]) - float(meta["start_time_seconds"])) / 60
+        return None, f"stopped early at {steps_completed} of {b['max_steps']} steps" #Doesnt collect if run hasn't reached max_steps yet.
 
 
 
-    ea = EventAccumulator(str(run_dir / BEHAVIOR), size_guidance={"scalars": 0})
-    ea.Reload()
-    available = ea.Tags()["scalars"]
+    #ea is reader of Tensorboard files 
+    ea = EventAccumulator(str(run_dir / BEHAVIOR), size_guidance={"scalars": 0}) #size_guidance just says keep every point and dont thin the graphs out 
+    ea.Reload() #actual reading
+    available = ea.Tags()["scalars"] #list of graph names avalaible in tensorboard
+
+    #Takes the average when calculating checkpoint because a single point is noisy
+    def average_before(tag, step): #tag is the graph in tensorboard. step is what step we want to read from in the graph
+        if tag not in available:
+            return None
+
+        values = [] #list of the values of each point. We will add this all up, and divide by the total amount of points
+
+        for p in ea.Scalars(tag): #loops through each point in the specific graph tag in tensorboard
+            if step - CHECKPOINT_WINDOW < p.step <= step: #Make sure it is within window
+                values.append(p.value)
+
+        if not values: #If list is empty
+            return None
+
+        #Now we return the average:
+        count = len(values)
+        total = sum(values)
+        return total/count
+
+
 
 
 
