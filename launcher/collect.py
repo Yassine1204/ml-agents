@@ -14,9 +14,17 @@ RESULTS_DIR = Path("results")
 LOGS_DIR = Path("logs")
 BEHAVIOR = "PushBlockCollab"
 
+#For RQ2 - blocks scored
 THRESHOLD_TAG = "Custom/BlocksScoredFraction"
-THRESHOLD_VALUE = 0.5  
+THRESHOLD_VALUE = 0.5  #at least half of the blocks in the goal
 
+#For RQ2 - success
+SOLVED_TAG = "Custom/Success"
+SOLVED_VALUE = 0.5
+SMOOTH_WINDOW = 300000 
+SUSTAIN_STEPS = 1000000 #has to stay for at least 1M above success_rate of 0.5 (SOLVED_LEVEL)
+
+#To be able to check how the runs are progressing
 CHECKPOINT_STEPS = [1000000, 2000000, 3000000, 4000000, 5000000, 6000000, 7000000, 8000000, 9000000, 10000000]
 CHECKPOINT_TAGS = { #which graphs in tensorboard to read for checkpoints
     "reward": "Environment/Group Cumulative Reward",
@@ -59,7 +67,40 @@ def read_run_ids(path): #This returns a list of names of the runs. Read directly
 
 
 
+def sustained_crossing(points, solved_value): #points is whole success graph. solved_value is what you need to get above and stay above for 1M at least and until the end to be considered a solved run
+    #the smooth graph will be stored in these two. It is done to combat noise/bad luck, since we have strict rules
+    smooth_steps = [] 
+    smooth_values = [] #stores the average of current point and 5 previous ones
 
+
+    for point in points: #points of graph, one at a time
+        step = point[0] #0 spot has the step. 1 spot has the value
+        window = [] #holds values from last 300 000 steps which we will take average from
+
+        for other in points:
+            if step - SMOOTH_WINDOW < other[0] <= step: #takes all points that are 300 000 steps or less behind it. 
+                window.append(other[1]) 
+        
+        smooth_steps.append(step)
+        average = sum(window)/len(window) #calculate average
+        smooth_values.append(average) #add the average
+
+    start = 0 #keeps track of how many steps that are not above solved_value
+    #start shoudl sit at last time line smoothed line is below 0.5
+
+    for i in range(len(smooth_values)): #loops through all values, and determines from what point the line stays above 0.5, or not at all if start gets the final position
+        if smooth_values[i] < solved_value:
+            start = i + 1
+
+    
+    #Evaluating: does it get above 0.5, and if yes, does it stay there for at at least 1M steps?
+    if start >= len(smooth_values): #this means the smoothed line doesnt get above 0.5 at all
+        return None
+
+    if smooth_steps[-1] - smooth_steps[start] < SUSTAIN_STEPS: #this means the line didn't stay above 0.5 for at least 1M
+        return None
+
+    return smooth_steps[start] #returns first point where we get above 0.5, stay there at least 1M steps and until the end.
 
 
 
