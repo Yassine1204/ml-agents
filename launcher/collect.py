@@ -100,7 +100,7 @@ def sustained_crossing(points, solved_value): #points is whole success graph. so
     if smooth_steps[-1] - smooth_steps[start] < SUSTAIN_STEPS: #this means the line didn't stay above 0.5 for at least 1M
         return None
 
-    return smooth_steps[start] #returns first point where we get above 0.5, stay there at least 1M steps and until the end.
+    return smooth_steps[start] #returns first point where we get above 0.5, stay there at least 1M steps and until the end. If no point, then NA
 
 
 
@@ -180,6 +180,26 @@ def collect_run(run_id, hardware):
                 steps_to_threshold = point.step #sets steps_to_threshold
                 break
 
+
+    #This next part brings solved and steps_to_solved into the fold by calling sustained_crossing and letting it do its work
+    steps_to_solved = NA
+    solved = NA
+
+    if SOLVED_TAG in available:
+        points = []
+
+        for p in ea.Scalars(SOLVED_TAG): #take points to put them
+            points.append((p.step, p.value))
+
+        crossing = sustained_crossing(points, SOLVED_VALUE)
+
+        if crossing is None:
+            steps_to_solved = NA
+            solved = 0
+        else:
+            steps_to_solved = crossing
+            solved = 1
+
     
     row = {
         "run_id": run_id,
@@ -189,9 +209,12 @@ def collect_run(run_id, hardware):
         "num_layers": b["network_settings"]["num_layers"],
         "steps_to_threshold": steps_to_threshold,
         "seed": cfg["env_settings"]["seed"],
+        "solved": solved,
+        "steps_to_solved": steps_to_solved
     }
 
 
+    #This next part adds the output variables, checkpoints, and hardware to the row
     for column, tag in CURVES.items(): #column is name, tag is from which graph in tensorboard you read the value of the column
         value = last(tag) #value holds last value, retrieved by function last
 
@@ -208,9 +231,9 @@ def collect_run(run_id, hardware):
                 row[f"{column}_{step//1000000}M"] = round(value, 4) #round to 4 decimals
     
     
-    row.update(hardware) #add hardware to dictionary
+    row.update(hardware) #add hardware to row for complete picture
 
-    return row, None   #Everything is good and we continue
+    return row, None   
 
 
 
