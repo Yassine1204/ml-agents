@@ -1,8 +1,6 @@
 
 import csv
 import json
-import re
-import sys
 from pathlib import Path
 
 import yaml
@@ -11,7 +9,6 @@ from tensorboard.backend.event_processing.event_accumulator import EventAccumula
 PLAN_FILE = "launcher/run_plan.csv"  #Path to run_plan from within the ml-agents fix numpy 21 branch
 MACHINE_FILE = "launcher/machine.json"
 RESULTS_DIR = Path("results")
-LOGS_DIR = Path("logs")
 BEHAVIOR = "PushBlockCollab"
 
 #For RQ2 - blocks scored
