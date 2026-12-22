@@ -15,17 +15,20 @@ Cooperating agents learn to push a block to a goal. We trained many runs with di
 
 **Research Questions**:
 1. How accurately can machine learning models predict the outcomes of deep reinforcement learning algorithms in multi-agent settings, based on their hyperparameters and hardware?
-*Answered by training prediction models and testing them on settings they have never seen.*
+
+   *Answered by training prediction models and testing them on settings they have never seen.*
   
 2. Within a training budget of 10 million steps and across our tested hyperparameter ranges, how many steps do cooperating agents need to consistently push the block to the goal, and what share of runs never reach that point?
-*Answered by counting steps and unsolved runs, then testing whether a model can predict which runs solve and how fast.*
+
+   *Answered by counting steps and unsolved runs, then testing whether a model can predict which runs solve and how fast.*
 
 3. How much of the variation in training outcomes between runs with identical hyperparameters is explained by the random seed, compared with the variation caused by the hyperparameters themselves?
-*Answered by comparing the spread between repeats with the spread between settings, and checking how close the prediction model gets to that noise limit.*
+
+   *Answered by comparing the spread between repeats with the spread between settings, and checking how close the prediction model gets to that noise limit.*
 
 
 **Relevant folders made or edited by Group 13**
-This repository is a fork of DennisSoemers/ml-agents, the course's Unity ML-Agents repository. Everything not mentioned below is the original code.
+
 
 - launcher/:
 This folder was made completely by us. It contains the data gathering pipeline we constructed during phase 2.
@@ -41,6 +44,8 @@ This folder was made completely by us. It contains all the relevant documentatio
 This folder was edited by us. We modified the existing PushBlockCollab environment to log extra metrics (success rate, blocks scored fraction) to TensorBoard.
 
 
+**Relation to the original repository:**
+This repository is a fork of DennisSoemers/ml-agents, the course's Unity ML-Agents repository. Everything else is the original code, apart from small edits (for example .gitignore).
 
-**How to run:** 
-see group13_docs/RUN_MANUAL.md
+**How to use the data gathering pipeline:** 
+see [group13_docs/RUN_MANUAL.md]
