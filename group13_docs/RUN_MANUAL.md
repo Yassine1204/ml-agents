@@ -13,6 +13,9 @@ It can only be followed if you possess a Mac or Windows device. These were the o
    If you dont have the right version, you can go to python.org to get the right version.
    
 
+<br>
+<br> 
+
 2. Now you clone our repository locally. It contains the launcher folder.
 
    For this you need git. If you dont have git installed, do that first.
@@ -22,6 +25,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
    
    Go back to to powershell where you navigated to the spot you wish for the local repo to be. Then type: `git clone`, and after that paste what you copied from Github. Then execute, and the repository will be on your computer afterwards.
 
+<br>
+<br> 
 
 3. Now go inside your local repository you just cloned. Find the "launcher" folder and enter it. You will find a file named: "machine.example.json". The contents of this file need to be copied into a new file named "machine.json". 
   To achieve this, navigate to the launcher file in your powershell terminal and execute the following:
@@ -32,8 +37,12 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   rm machine.example.json
   ```
 
+<br>
+<br> 
   
 4. Now it's time to get the builds we use to do the training. Here, the Mac and Windows devices differ, so we have slighty separate instructions for each.
+
+  ---
 
   **Windows:**
   Download the "TrackA.zip" build from the release page:
@@ -50,6 +59,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   
   Now your build is ready to go.
 
+  ---
+
 
   **Mac:**
   Download the "TrackA.app.zip" build from the release page:
@@ -65,7 +76,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   
   Now your build is ready to go.
 
-  
+<br>
+<br> 
   
 5. Now we fill in the rest of the machine.json file
 
@@ -78,11 +90,14 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   - *ram_gb*: Fill in the amount of RAM this computer has in GB, but just the number.
   - *gpu*: Fill in the gpu this computer has. If you have multiple, write both down, while separating them by a + 
 
-
+<br>
+<br>
 
 6. Now we create the virtual environment and get all the right versions on it.
 
   This again differs for Mac and Windows.
+
+  ---
 
   **Windows:**
 
@@ -319,7 +334,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   - In step 7, we will start the real runs
 
-
+<br>
+<br> 
 
   7. 
 
