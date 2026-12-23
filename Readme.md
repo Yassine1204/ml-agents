@@ -53,4 +53,4 @@ This folder was edited by us. We modified the existing PushBlockCollab environme
 This repository is a fork of DennisSoemers/ml-agents, the course's Unity ML-Agents repository. Everything else is the original code, apart from small edits (for example .gitignore).
 
 **How to use the data gathering pipeline:** 
-see [group13_docs/RUN_MANUAL.md]
+see [RUN_MANUAL.md]
