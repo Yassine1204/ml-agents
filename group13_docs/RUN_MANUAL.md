@@ -6,7 +6,10 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 1. First you should have Python 3.10.11 installed
 
-   You can check which version you have by doing: `python --version`.
+   You can check which version you have by doing: 
+   ```
+   python --version
+   ```
    If you dont have the right version, you can go to python.org to get the right version.
    
 
@@ -87,33 +90,53 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   - Use `cd` to get to the ml-agents folder you cloned locally earlier
   - Then run the following commands one by one in order:
 
-  `python -m venv venv`
+  ```
+  python -m venv venv
+  ```
 
-  `Set-ExecutionPolicy -Scope process -ExecutionPolicy Bypass`
+  ```
+  Set-ExecutionPolicy -Scope process -ExecutionPolicy Bypass
+  ```
 
-  `.\venv\Scripts\Activate.ps1` 
+  ```
+  .\venv\Scripts\Activate.ps1
+  ``` 
 
 
   - The virtual environment now has been created and should be active. You should see a green (venv).
 
   - Now we get the correct versions you need. Run the following in order one by one:
 
-  `python -m pip install --upgrade pip` 
+  ```
+  python -m pip install --upgrade pip
+  ``` 
 
-  `pip install "setuptools<70" wheel`
+  ```
+  pip install "setuptools<70" wheel
+  ```
 
-  `pip install torch==2.1.1 --index-url https://download.pytorch.org/whl/cpu`
+  ```
+  pip install torch==2.1.1 --index-url https://download.pytorch.org/whl/cpu
+  ```
 
-  `pip install numpy==1.23.5 protobuf==3.19.6 onnx==1.12.0`
+  ```
+  pip install numpy==1.23.5 protobuf==3.19.6 onnx==1.12.0
+  ```
 
-  `pip install -e ./ml-agents-envs` 
+  ```
+  pip install -e ./ml-agents-envs
+  ``` 
 
-  `pip install -e ./ml-agents` 
+  ```
+  pip install -e ./ml-agents
+  ``` 
 
 
   - After this, you should have all the right versions. To check, execute the following command:
   
-  `pip list`
+  ```
+  pip list
+  ```
 
   - And now compare the versions you get with the table below:
 
@@ -133,14 +156,19 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   - This whole step 6 you only have to do once on a device that will run for the first time. After that, the only thing required to setup to do runs is:
 
-  `Set-ExecutionPolicy -Scope process -ExecutionPolicy Bypass` 
+  ```
+  Set-ExecutionPolicy -Scope process -ExecutionPolicy Bypass
+  ``` 
 
-  `.\venv\Scripts\Activate.ps1` 
+  ```
+  .\venv\Scripts\Activate.ps1
+  ``` 
 
   
   - In step 7, we will start the real runs
-
-
+  
+  ---
+ 
 
   **Mac:**
 
@@ -148,52 +176,86 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   - Use `cd` to get to the ml-agents folder you cloned locally earlier.
   - If the line in your terminal starts with (base), run this first:
 
-  `conda deactivate`
+  ```
+  conda deactivate
+  ```
 
   - Then run the following commands one by one in order:
 
-  `python3.10 -m venv venv`
+  ```
+  python3.10 -m venv venv
+  ```
 
-  `source venv/bin/activate`
+  ```
+  source venv/bin/activate
+  ```
 
   - The virtual environment now has been created and should be active. You should see (venv) at the start of the line.
 
   - Now we get the correct versions you need. Run the following in this exact order, one by one:
 
-  `python -m pip install --upgrade pip`
+  ```
+  python -m pip install --upgrade pip
+  ```
 
-  `pip install "setuptools<70" wheel`
+  ```
+  pip install "setuptools<70" wheel
+  ```
 
-  `pip install torch==2.1.1`
+  ```
+  pip install torch==2.1.1
+  ```
 
-  `pip install --only-binary=:all: "grpcio<=1.48.2"`
+  ```
+  pip install --only-binary=:all: "grpcio<=1.48.2"
+  ```
 
-  `pip install "numpy==1.23.5"`
+  ```
+  pip install "numpy==1.23.5"
+  ```
 
-  `pip install -e ./ml-agents-envs`
+  ```
+  pip install -e ./ml-agents-envs
+  ```
 
-  `pip install "protobuf==3.20.3"`
+  ```
+  pip install "protobuf==3.20.3"
+  ```
 
-  `pip install --only-binary=:all: "onnx==1.14.1"`
+  ```
+  pip install --only-binary=:all: "onnx==1.14.1"
+  ```
 
-  `pip install -e ./ml-agents --no-deps`
+  ```
+  pip install -e ./ml-agents --no-deps
+  ```
 
-  `pip install attrs "cattrs>=1.1.0,<1.7" h5py huggingface_hub pyyaml Pillow`
+  ```
+  pip install attrs "cattrs>=1.1.0,<1.7" h5py huggingface_hub pyyaml Pillow
+  ```
 
-  `pip install --no-deps "tensorboard==2.14.1"`
+  ```
+  pip install --no-deps "tensorboard==2.14.1"
+  ```
 
-  `pip install absl-py markdown werkzeug requests tensorboard-data-server==0.7.2 "google-auth<3,>=1.6.3" "google-auth-oauthlib<1.1,>=0.5.1"`
+  ```
+  pip install absl-py markdown werkzeug requests tensorboard-data-server==0.7.2 "google-auth<3,>=1.6.3" "google-auth-oauthlib<1.1,>=0.5.1"
+  ```
 
-  `pip install "grpcio==1.47.5" "protobuf==3.20.3" "numpy==1.23.5"`
+  ```
+  pip install "grpcio==1.47.5" "protobuf==3.20.3" "numpy==1.23.5"
+  ```
 
 
    - Now test that everything is installed correctly. Run:
 
-  `python -c "import torch, grpc, onnx, numpy, google.protobuf; import torch.utils.tensorboard; print('imports OK', torch.__version__, grpc.__version__, onnx.__version__, numpy.__version__)"`
+  ```
+  python -c "import torch, grpc, onnx, numpy, google.protobuf; import torch.utils.tensorboard; print('imports OK', torch.__version__, grpc.__version__, onnx.__version__, numpy.__version__)"
+  ```
 
   - It should print exactly this:
 
-  imports OK 2.1.1 1.47.5 1.14.1 1.23.5
+  `imports OK 2.1.1 1.47.5 1.14.1 1.23.5`
 
   - Red warnings about onnx, protobuf, grpcio or tensorboard are expected. You can ignore them.
 
@@ -201,14 +263,21 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   - If it prints different versions, or fails in another way, run this to see what is installed, and compare it with the Mac column of the table above:
 
-  `pip list | grep -E "torch|numpy|onnx|protobuf|grpcio|tensorboard"`
+  ```
+  pip list | grep -E "torch|numpy|onnx|protobuf|grpcio|tensorboard"
+  ```
 
 
   - Most of the time the fix is to set grpcio, protobuf and numpy back to the right versions. Run this:
 
-  `pip install "grpcio==1.47.5" "protobuf==3.20.3" "numpy==1.23.5"`
+  ```
+  pip install "grpcio==1.47.5" "protobuf==3.20.3" "numpy==1.23.5"
+  ```
 
-  - Then run the test command again.
+  - Then run the test command again:
+  ```
+  python -c "import torch, grpc, onnx, numpy, google.protobuf; import torch.utils.tensorboard; print('imports OK', torch.__version__, grpc.__version__, onnx.__version__, numpy.__version__)"
+  ```
 
 
 
@@ -216,27 +285,37 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   Type this, and do not press Enter yet:
 
-  `BUILD=`
+  ```
+  BUILD=
+  ```
 
   Now drag the TrackA .app file from Finder into the Terminal window. Its path appears after `BUILD=`. Don't add quotes. Press Enter.
 
   - Check the path:
 
-  `ls "$BUILD"`
+  ```
+  ls "$BUILD"
+  ```
 
   It should print:
 
-  Contents
+  `Contents`
 
   - Now unlock the build by running:
 
-  `xattr -cr "$BUILD"`
+  ```
+  xattr -cr "$BUILD"
+  ```
 
-  `chmod -R +x "$BUILD/Contents/MacOS"`
+  ```
+  chmod -R +x "$BUILD/Contents/MacOS"
+  ```
 
   - This whole step 6 you only have to do once on a device that will run for the first time. After that, the only thing required to setup to do runs is, from the ml-agents folder:
 
-  `source venv/bin/activate`
+  ```
+  source venv/bin/activate
+  ```
 
   - In step 7, we will start the real runs
 
