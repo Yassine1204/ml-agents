@@ -22,10 +22,12 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 3. Now go inside your local repository you just cloned. Find the "launcher" folder and enter it. You will find a file named: "machine.example.json". The contents of this file need to be copied into a new file named "machine.json". 
   To achieve this, navigate to the launcher file in your powershell terminal and execute the following:
-  ```powershell
+  ```
   cp machine.example.json machine.json
   ```
-  `rm machine.example.json`
+  ```
+  rm machine.example.json
+  ```
 
   
 4. Now it's time to get the builds we use to do the training. Here, the Mac and Windows devices differ, so we have slighty separate instructions for each.
