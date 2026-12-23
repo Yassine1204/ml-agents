@@ -22,7 +22,9 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 3. Now go inside your local repository you just cloned. Find the "launcher" folder and enter it. You will find a file named: "machine.example.json". The contents of this file need to be copied into a new file named "machine.json". 
   To achieve this, navigate to the launcher file in your powershell terminal and execute the following:
-  `cp machine.example.json machine.json`
+  ```powershell
+  cp machine.example.json machine.json
+  ```
   `rm machine.example.json`
 
   
@@ -183,7 +185,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   `pip install "grpcio==1.47.5" "protobuf==3.20.3" "numpy==1.23.5"`
 
 
-    - Now test that everything is installed correctly. Run:
+   - Now test that everything is installed correctly. Run:
 
   `python -c "import torch, grpc, onnx, numpy, google.protobuf; import torch.utils.tensorboard; print('imports OK', torch.__version__, grpc.__version__, onnx.__version__, numpy.__version__)"`
 
