@@ -106,7 +106,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 <br>
 <br> 
 
-  ---
+
+---
 5. **Filling in the rest of the machine.json**
 
   Now we fill in the rest of the machine.json file
@@ -122,8 +123,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br>
----
 
+---
 6. **Setting up the virutal environment**
 
   Now we create the virtual environment and get all the right versions on it.
@@ -376,8 +377,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br> 
----
 
+---
 7. **Getting into position and getting the run_plan**
 
   - When you are ready to start an actual run, make sure you are in the ml-agents folder, with the virtual environment activated. 
@@ -430,8 +431,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br> 
----
 
+---
 8. **Starting the run**
   - Now we can start to run the run_plan you put in place in step 7.
 
