@@ -195,7 +195,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   ``` 
 
   
-  - In step 7, we will start the real runs
+  - You're now setup. In step 7, we will start the real runs
   
   ---
  
@@ -347,27 +347,151 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   source venv/bin/activate
   ```
 
-  - In step 7, we will start the real runs
+  - You're now setup. In step 7, we will start the real runs
 
 <br>
 <br> 
 
-  7. **Doing an actual run**
+
+7. **Getting into position and getting the run_plan**
+
+  - When you are ready to start an actual run, make sure you are in the ml-agents folder, with the virtual environment activated. 
+
+  - If you closed everything after doing step 6, all you need to do is:
+
+  **For Windows:**
+   ```
+  Set-ExecutionPolicy -Scope process -ExecutionPolicy Bypass
+  ``` 
+
+  ```
+  .\venv\Scripts\Activate.ps1
+  ``` 
+
+  ---
+
+  **For Mac:**
+  ```
+  source venv/bin/activate
+  ```
+
+  - Now we need to place a run_plan in the launcher folder. Those are the runs that will be executed by the data gathering pipeline.
+
+  - For this, you could:
+  
+  1. take a run_plan you wish to reproduce from our run_plans:
+  [https://github.com/Yassine1204/ml-agents/tree/Main/group13_docs/run_plans] 
+  *Make sure to rename whichever run_plan you select to `run_plan`!!*
+
+  2. use the short test run_plan we created. This is if you just wish to see if the data gathering pipeline works, and want to do a short test. It will not take more then 10 minutes:
+  []
+  *Make sure to rename `test_run_plan` to `run_plan`!!*
+  
+  3. create your own CSV run_plan file. For this, it is important that the CSV file is called exactly: `run_plan`. Otherwise launch.py will not be able to find it.
+  
+  
+  - **Whichever of the three options you chose, make sure that at the end, you have a CSV run_plan named exactly `run_plan` in your launcher folder in your local repo.**
 
 
+
+8. **Starting the run**
+  - Now we can start to run the run_plan you put in place in step 7.
+
+  **Some important notes**:
+  When you start doing a run, make sure your device:
+  - has at least 10 GB of free disk space.
+  - won't be interrupted by updates or sleep mode. 
+  - keeps the terminal and Unity tab open the whole time.
+
+  - You can start the data gathering pipeline:
+
+  **For Windows:**
+  
+  ```
+  python launcher\launch.py
+  ```
+
+  - You then should see all runs listed as being ready to run. This was the dry run.
+
+  - If one run does not show as being ready to run, that most of the time means you did that run already, and you will find it in the results folder in the local repo. Make sure to remove that folder first, and then run `python launcher\launch.py` again.
+
+  - Now we start with collecting data:
+  ```
+  python launcher\launch.py --run
+  ```
+
+  - You should see a Unity logo, and then a pop up with the scene where the agents are training. In that terminal, you will get status updates of the amount of steps the run is at now and the mean group reward every 60.000 steps. **Do not close the terminal**. 
+
+  - Wait until all the runs are done. You should then see something like this, but then with the run_ids of your run_plan:
+
+  `Final result: finished=['test_001', 'test_002'] skipped=[] failed=[]`
+
+
+
+  ---
+  **For Mac:**
+  ```
+  python launcher/launch.py
+  ```
+
+  - You then should see all runs listed as being ready to run. This was the dry run.
+
+  - If one run does not show as being ready to run, that most of the time means you did that run already, and you will find it in the results folder in the local repo. Make sure to remove that folder first, and then run `python launcher/launch.py` again.
+
+  - Now we start with collecting data:
+  ```
+  caffeinate -i python launcher/launch.py --run
+  ```
+
+  - You should see a Unity logo, and then a pop up with the scene where the agents are training. In that terminal, you will get status updates of the amount of steps the run is at now and the mean group reward every 60.000 steps. **Do not close the terminal**. 
+
+  - Wait until all the runs are done. You should then see something like this, but then with the run_ids of your run_plan:
+
+  `Final result: finished=['test_001', 'test_002'] skipped=[] failed=[]`
+
+
+
+
+9. **Collecting the results**
+
+- Now that your batch is done, you want to get the results dataset. That can be done as followed:
+
+- After the run has finished, run:
+
+**For Windows:**
+```
+python launcher\collect.py
+```
+---
+**For Mac:**
+```
+python launcher/collect.py
+```
+
+
+
+- You should then see something like:
+`Wrote 2 run(s) to data\group13_<yourname>.csv`
+
+- Go over to the ml-agents/data and you will find the result dataset over there.
+
+- And just like that, you have done your own couple of runs
 
   
 
 
 
- 
 
 
 
-  When you start doing a run, make sure your laptop:
-  - has at least 10 GB of free disk space.
-  - won't be interrupted by updates or sleep mode. 
-  - keeps the terminal and Unity tab open the whole time.
+
+
+
+
+
+  
+
+  
 
 
 
