@@ -447,7 +447,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 
   <details>
-  <summary><b>For Windows</b></summary>
+  <summary><b>For Windows (Powershell)</b></summary>
   
   ```
   python launcher\launch.py
@@ -475,7 +475,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   
   <details>
-  <summary><b>For Mac</b></summary>
+  <summary><b>For Mac (Terminal)</b></summary>
+
   ```
   python launcher/launch.py
   ```
