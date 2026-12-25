@@ -384,7 +384,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   *Make sure to rename whichever run_plan you select to `run_plan`!!*
 
   2. use the short test run_plan we created. This is if you just wish to see if the data gathering pipeline works, and want to do a short test. It will not take more then 10 minutes:
-  []
+  [https://github.com/Yassine1204/ml-agents/blob/documentation/group13_docs/test_run_plan.csv]
   *Make sure to rename `test_run_plan` to `run_plan`!!*
   
   3. create your own CSV run_plan file. For this, it is important that the CSV file is called exactly: `run_plan`. Otherwise launch.py will not be able to find it.
