@@ -11,7 +11,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   First you should have Python 3.10.11 installed
 
-  You can check which version you have by doing: 
+  You can check which version you have by executing in Terminal if you have a Mac, or powershell if you have a Windows: 
    ```
    python --version
    ```
@@ -27,11 +27,14 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   Now you clone our repository locally. It contains the launcher folder.
 
   For this you need git. If you dont have git installed, do that first.
-  Once that is done, open powershell, navigate to the spot in your computer where you wish to put the repository. 
+  Once that is done, open Powershell/Terminal, navigate to the spot in your computer where you wish to put the repository. 
    
-  Go to the repository on github, click on the green button named "Code", make sure you have selected "Local" in the popup. Then select "HTTPS" under the Clone header. Then copy the URL you see under the "HTTPS" header.
+  Go to the repository on github:
+  [https://github.com/Yassine1204/ml-agents]
+  
+  Click on the green button named "Code", make sure you have selected "Local" in the popup. Then select "HTTPS" under the Clone header. Then copy the URL you see under the "HTTPS" header.
    
-  Go back to to powershell where you navigated to the spot you wish for the local repo to be. Then type: `git clone`, and after that paste what you copied from Github. Then execute,and the repository will be on your computer afterwards.
+  Go back to to Powershell/Terminal where you navigated to the spot you wish for the local repo to be. Then type: `git clone`, and after that paste what you copied from Github. Then execute,and the repository will be on your computer afterwards.
 
 <br>
 <br> 
@@ -40,7 +43,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 3. **Creating the machine.json file**
 
   Now go inside your local repository you just cloned. Find the "launcher" folder and enter it. You will find a file named: "machine.example.json". The contents of this file need to be copied into a new file named "machine.json". 
-  To achieve this, navigate to the launcher file in your powershell terminal and execute the following:
+  To achieve this, navigate to the launcher file in your Powershell/Terminal and execute the following:
   ```
   cp machine.example.json machine.json
   ```
