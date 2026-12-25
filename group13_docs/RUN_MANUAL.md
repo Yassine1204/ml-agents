@@ -510,18 +510,22 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <details>
 <summary><b>For Windows</b></summary>
+
 ```
 python launcher\collect.py
 ```
+
 </details>
 <br>
 
 
 <details>
 <summary><b>For Mac</b></summary>
+
 ```
 python launcher/collect.py
 ```
+
 </details>
 
 
