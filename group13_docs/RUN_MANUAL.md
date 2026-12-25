@@ -103,7 +103,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 <br>
 <br> 
 
----
+  ---
 5. **Filling in the rest of the machine.json**
 
   Now we fill in the rest of the machine.json file
