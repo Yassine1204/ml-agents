@@ -122,7 +122,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br>
-  ---
+---
 
 6. **Setting up the virutal environment**
 
@@ -376,7 +376,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br> 
-  ---
+---
 
 7. **Getting into position and getting the run_plan**
 
@@ -430,7 +430,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br> 
-  ---
+---
 
 8. **Starting the run**
   - Now we can start to run the run_plan you put in place in step 7.
@@ -499,7 +499,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br> 
-  ---
+---
 
 9. **Collecting the results**
 
