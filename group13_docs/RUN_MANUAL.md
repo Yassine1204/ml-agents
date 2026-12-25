@@ -56,6 +56,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   
 
   **Windows:**
+
   Download the "TrackA.zip" build from the release page:
   [https://github.com/Yassine1204/ml-agents/releases/tag/builds]
 
@@ -74,6 +75,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 
   **Mac:**
+
   Download the "TrackA.app.zip" build from the release page:
   [https://github.com/Yassine1204/ml-agents/releases/tag/builds]
 
@@ -113,8 +115,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   *This again differs for Mac and Windows.*
 
   
-
-  **Windows:**
+  <details>
+  <summary><b>**Windows:**</b></summary>
 
   - Open a Powershell tab.
   - Use `cd` to get to the ml-agents folder you cloned locally earlier
@@ -198,7 +200,11 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   - You're now setup. In step 7, we will start the real runs
   
   ---
- 
+
+  </details>
+
+  <details>
+  <summary><b>Mac</b></summary>
 
   **Mac:**
 
@@ -348,6 +354,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   ```
 
   - You're now setup. In step 7, we will start the real runs
+  </details>
 
 <br>
 <br> 
@@ -360,6 +367,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   - If you closed everything after doing step 6, all you need to do is:
 
   **For Windows:**
+
    ```
   Set-ExecutionPolicy -Scope process -ExecutionPolicy Bypass
   ``` 
@@ -371,6 +379,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   ---
 
   **For Mac:**
+
   ```
   source venv/bin/activate
   ```
@@ -392,12 +401,14 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   
   - **Whichever of the three options you chose, make sure that at the end, you have a CSV run_plan named exactly `run_plan` in your launcher folder in your local repo.**
 
-
+<br>
+<br> 
 
 8. **Starting the run**
   - Now we can start to run the run_plan you put in place in step 7.
 
   **Some important notes**:
+
   When you start doing a run, make sure your device:
   - has at least 10 GB of free disk space.
   - won't be interrupted by updates or sleep mode. 
@@ -450,7 +461,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   `Final result: finished=['test_001', 'test_002'] skipped=[] failed=[]`
 
 
-
+<br>
+<br> 
 
 9. **Collecting the results**
 
