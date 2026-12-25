@@ -9,12 +9,19 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 ---
 1. **Python version**
 
-  First you should have Python 3.10.11 installed
+  - First you should have Python 3.10.11 installed
 
-  You can check which version you have by executing in Terminal if you have a Mac, or powershell if you have a Windows: 
+
+  - You can check which version you have by executing *in Mac in Terminal*:
+  ```
+  python3.10 --version
+  ```
+
+  - Or if you have a Windows, then in Powershell: 
    ```
    python --version
    ```
+   
   If you dont have the right version, you can go to python.org to get the right version.
    
 
@@ -71,8 +78,12 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   Go to the TrackA.zip build on your local Windows machine. Unzip it and put it in a preferably simple location (for example the Documents folder). Go to that location, enter the TrackA folder.
   Copy the path to "UnityEnvironment.exe".
 
-  Now open machine.json in the launcher folder. This is the file we just created in step 3. Find the build line. Remove the C:/PATH/TO/YOUR/UnityEnvironment.exe. Leave the "".
-  paste the path you just copied in between those "". 
+  Now open machine.json in the launcher folder. This is the file we just created in step 3. Find the build line. Remove the "C:/PATH/TO/YOUR/UnityEnvironment.exe".
+  paste the path you just copied and leave the `""` that come with it. 
+
+  An example of how it should look:
+  `"build": "C:/Users/you/Documents/TrackA/UnityEnvironment.exe"`
+
   Now, if it is not already the case, change in that path you just pasted all the \ to /.
 
   Make sure to update the path to build in machine.json if you end up changing the location of the build.
@@ -131,6 +142,9 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   *This again differs for Mac and Windows.*
 
+
+
+
   
   <details>
   <summary><b>Windows Setup (Powershell)</b></summary>
@@ -187,19 +201,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   pip list
   ```
 
-  - And now compare the versions you get with the table below:
+  - And now compare the versions you get with the version table below
 
-  
-  | Package | Windows | Mac (Apple Silicon) |
-  | --- | --- | --- |
-  | Python | 3.10.x | 3.10.x |
-  | torch | 2.1.1 (shows as 2.1.1+cpu) | 2.1.1 |
-  | numpy | 1.23.5 | 1.23.5 |
-  | protobuf | 3.19.6 | 3.20.3 |
-  | onnx | 1.12.0 | 1.14.1 |
-  | grpcio | 1.48.2 | 1.47.5 |
-  | tensorboard | whatever ml-agents installs | 2.14.1 |
-  | setuptools | below 70 | below 70 |
 
   - If a version is wrong, the previous `pip install` commands didn't execute correctly, and you should run them again one after another.
 
@@ -316,7 +319,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   - If you get "No module named 'something'", run `pip install something` (with the real name) and run the test again.
 
-  - If it prints different versions, or fails in another way, run this to see what is installed, and compare it with the Mac column of the table above:
+  - If it prints different versions, or fails in another way, run this to see what is installed, and compare it with the Mac column of the version table below:
 
   ```
   pip list | grep -E "torch|numpy|onnx|protobuf|grpcio|tensorboard"
@@ -375,6 +378,20 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   - You're now setup. In step 7, we will start the real runs
   </details>
 
+
+  **Version Table**
+  
+  | Package | Windows | Mac (Apple Silicon) |
+  | --- | --- | --- |
+  | Python | 3.10.x | 3.10.x |
+  | torch | 2.1.1 (shows as 2.1.1+cpu) | 2.1.1 |
+  | numpy | 1.23.5 | 1.23.5 |
+  | protobuf | 3.19.6 | 3.20.3 |
+  | onnx | 1.12.0 | 1.14.1 |
+  | grpcio | 1.48.2 | 1.47.5 |
+  | tensorboard | whatever ml-agents installs | 2.14.1 |
+  | setuptools | below 70 | below 70 |
+
 <br>
 <br> 
 
@@ -420,11 +437,11 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   [https://github.com/Yassine1204/ml-agents/tree/Main/group13_docs/run_plans] 
   *Make sure to rename whichever run_plan you select to `run_plan`!!*
 
-  2. use the short test run_plan we created. This is if you just wish to see if the data gathering pipeline works, and want to do a short test. It will not take more then 10 minutes:
-  [https://github.com/Yassine1204/ml-agents/blob/documentation/group13_docs/test_run_plan.csv]
+  2. use the short test run_plan we created and you can find in the group13_docs folder. This is if you just wish to see if the data gathering pipeline works, and want to do a short test. It will not take more then 10 minutes:
+  [https://github.com/Yassine1204/ml-agents/tree/Main/group13_docs]
   *Make sure to rename `test_run_plan` to `run_plan`!!*
   
-  3. create your own CSV run_plan file. For this, it is important that the CSV file is called exactly: `run_plan`. Otherwise launch.py will not be able to find it.
+  3. create your own CSV run_plan file. For this, it is important that the CSV file is called exactly: `run_plan`. Otherwise launch.py will not be able to find it. You can use the test_run_plan as a place to start.
   
   
   - **Whichever of the three options you chose, make sure that at the end, you have a CSV run_plan named exactly `run_plan` in your launcher folder in your local repo.**
@@ -505,9 +522,9 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 ---
 9. **Collecting the results**
 
-- Now that your batch is done, you want to get the results dataset. That can be done as followed:
+- Now that your batch is done, you want to get the results dataset.
 
-- After the run has finished, run:
+- Make sure you are still in the virtual environment that you did the runs in, and run:
 
 <details>
 <summary><b>For Windows</b></summary>
