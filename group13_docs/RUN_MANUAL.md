@@ -499,8 +499,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br> 
----
 
+---
 9. **Collecting the results**
 
 - Now that your batch is done, you want to get the results dataset. That can be done as followed:
