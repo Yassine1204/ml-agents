@@ -6,6 +6,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 <br>
 <br> 
 
+---
 1. **Python version**
 
   First you should have Python 3.10.11 installed
@@ -20,6 +21,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 <br>
 <br> 
 
+---
 2. **Cloning the repository locally**
 
   Now you clone our repository locally. It contains the launcher folder.
@@ -34,6 +36,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 <br>
 <br> 
 
+---
 3. **Creating the machine.json file**
 
   Now go inside your local repository you just cloned. Find the "launcher" folder and enter it. You will find a file named: "machine.example.json". The contents of this file need to be copied into a new file named "machine.json". 
@@ -47,15 +50,17 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br> 
-  
+
+--- 
 4. **Preparing the builds**
 
   Now it's time to get the builds we use to do the training. 
   *Here, the Mac and Windows devices differ, so we have slighty different instructions for each.*
 
-  
 
-  **Windows:**
+
+  <details>
+  <summary><b>Windows Build</b></summary>
 
   Download the "TrackA.zip" build from the release page:
   [https://github.com/Yassine1204/ml-agents/releases/tag/builds]
@@ -71,10 +76,11 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   
   Now your build is ready to go.
 
-  ---
+  </details>
 
 
-  **Mac:**
+  <details>
+  <summary><b>Mac Build</b></summary>
 
   Download the "TrackA.app.zip" build from the release page:
   [https://github.com/Yassine1204/ml-agents/releases/tag/builds]
@@ -89,9 +95,12 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   
   Now your build is ready to go.
 
+  </details>
+
 <br>
 <br> 
-  
+
+---
 5. **Filling in the rest of the machine.json**
 
   Now we fill in the rest of the machine.json file
@@ -107,6 +116,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br>
+---
 
 6. **Setting up the virutal environment**
 
@@ -116,7 +126,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   
   <details>
-  <summary><b>**Windows:**</b></summary>
+  <summary><b>Windows Setup (Powershell)</b></summary>
 
   - Open a Powershell tab.
   - Use `cd` to get to the ml-agents folder you cloned locally earlier
@@ -199,14 +209,13 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   
   - You're now setup. In step 7, we will start the real runs
   
-  ---
+  
 
   </details>
 
   <details>
-  <summary><b>Mac</b></summary>
+  <summary><b>Mac Setup (Terminal)</b></summary>
 
-  **Mac:**
 
   - Open the Terminal app (press Cmd + Space, type "Terminal", press Enter).
   - Use `cd` to get to the ml-agents folder you cloned locally earlier.
@@ -358,7 +367,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br> 
-
+---
 
 7. **Getting into position and getting the run_plan**
 
@@ -366,7 +375,11 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   - If you closed everything after doing step 6, all you need to do is:
 
-  **For Windows:**
+  
+
+
+  <details>
+  <summary><b>For Windows (Powershell)</b></summary>
 
    ```
   Set-ExecutionPolicy -Scope process -ExecutionPolicy Bypass
@@ -375,14 +388,18 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   ```
   .\venv\Scripts\Activate.ps1
   ``` 
+  </details>
 
-  ---
+  
 
-  **For Mac:**
+  <details>
+  <summary><b>For Mac (Terminal)</b></summary>
 
   ```
   source venv/bin/activate
   ```
+  </details>
+
 
   - Now we need to place a run_plan in the launcher folder. Those are the runs that will be executed by the data gathering pipeline.
 
@@ -403,6 +420,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br> 
+---
 
 8. **Starting the run**
   - Now we can start to run the run_plan you put in place in step 7.
@@ -416,7 +434,9 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   - You can start the data gathering pipeline:
 
-  **For Windows:**
+
+  <details>
+  <summary><b>For Windows</b></summary>
   
   ```
   python launcher\launch.py
@@ -437,10 +457,13 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   `Final result: finished=['test_001', 'test_002'] skipped=[] failed=[]`
 
+  </details>
 
 
-  ---
-  **For Mac:**
+
+  
+  <details>
+  <summary><b>For Mac</b></summary>
   ```
   python launcher/launch.py
   ```
@@ -460,9 +483,12 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   `Final result: finished=['test_001', 'test_002'] skipped=[] failed=[]`
 
+  </details>
+
 
 <br>
 <br> 
+---
 
 9. **Collecting the results**
 
@@ -470,19 +496,23 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 - After the run has finished, run:
 
-**For Windows:**
+<details>
+<summary><b>For Windows</b></summary>
 ```
 python launcher\collect.py
 ```
----
-**For Mac:**
+</details>
+
+<details>
+<summary><b>For Mac</b></summary>
 ```
 python launcher/collect.py
 ```
+</details>
 
 
 
-- You should then see something like:
+- After executing `collect.py`, you should see something like:
 `Wrote 2 run(s) to data\group13_<yourname>.csv`
 
 - Go over to the ml-agents/data and you will find the result dataset over there.
