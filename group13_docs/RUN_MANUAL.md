@@ -81,6 +81,9 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   </details>
 
+  <br>
+
+
 
   <details>
   <summary><b>Mac Build</b></summary>
@@ -119,7 +122,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br>
----
+  ---
 
 6. **Setting up the virutal environment**
 
@@ -215,6 +218,9 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   
 
   </details>
+
+  <br>
+
 
   <details>
   <summary><b>Mac Setup (Terminal)</b></summary>
@@ -370,7 +376,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br> 
----
+  ---
 
 7. **Getting into position and getting the run_plan**
 
@@ -393,7 +399,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   ``` 
   </details>
 
-  
+  <br>
+
 
   <details>
   <summary><b>For Mac (Terminal)</b></summary>
@@ -423,7 +430,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br> 
----
+  ---
 
 8. **Starting the run**
   - Now we can start to run the run_plan you put in place in step 7.
@@ -462,6 +469,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   </details>
 
+  <br>
 
 
   
@@ -491,7 +499,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
 <br>
 <br> 
----
+  ---
 
 9. **Collecting the results**
 
@@ -505,6 +513,8 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 python launcher\collect.py
 ```
 </details>
+<br>
+
 
 <details>
 <summary><b>For Mac</b></summary>
