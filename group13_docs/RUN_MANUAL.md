@@ -71,6 +71,7 @@ It can only be followed if you possess a Mac or Windows device. These were the o
 
   <details>
   <summary><b>Windows Build</b></summary>
+  <br>
 
   Download the "TrackA.zip" build from the release page:
   [https://github.com/Yassine1204/ml-agents/releases/tag/builds]
@@ -78,15 +79,15 @@ It can only be followed if you possess a Mac or Windows device. These were the o
   Go to the TrackA.zip build on your local Windows machine. Unzip it and put it in a preferably simple location (for example the Documents folder). Go to that location, enter the TrackA folder.
   Copy the path to "UnityEnvironment.exe".
 
-  Now open machine.json in the launcher folder. This is the file we just created in step 3. Find the build line. Remove the "C:/PATH/TO/YOUR/UnityEnvironment.exe".
-  paste the path you just copied and leave the `""` that come with it. 
+  Now open machine.json in the launcher folder. This is the file we just created in step 3. Find the build line. Remove the "C:/PATH/TO/YOUR/UnityEnvironment.exe" with the "".
+  Paste the path you just copied and leave the `""` that come with it. 
 
   An example of how it should look:
   `"build": "C:/Users/you/Documents/TrackA/UnityEnvironment.exe"`
 
   Now, if it is not already the case, change in that path you just pasted all the \ to /.
 
-  Make sure to update the path to build in machine.json if you end up changing the location of the build.
+  Make sure to update the path to `build` in machine.json if you end up changing the location of the build.
   
   Now your build is ready to go.
 
