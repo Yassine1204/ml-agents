@@ -7,7 +7,7 @@ The time runs take depends on the device you have and the settings you chose. It
 
 Furthermore, you won't need Unity installed to do these runs. The builds we have prepared will be sufficient. We explain how to set those up.
 
-
+<br>
 
 ## 1. Python version
 
@@ -28,7 +28,7 @@ python --version
    
 If you dont have the right version (3.10.11), you can go to python.org to get the right version.
    
-
+<br>
 
 ## 2. Cloning the repository locally
 
@@ -44,6 +44,7 @@ Click on the green button named "Code", make sure you have selected "Local" in t
    
 Go back to Powershell/Terminal where you navigated to the spot you wish for the local repo to be. Then type: `git clone`, and after that paste what you copied from Github. Then execute, and the repository will be on your computer afterwards.
 
+<br>
 
 ## 3. Creating the machine.json file
 
@@ -55,6 +56,7 @@ To achieve this, navigate to the launcher file in your Powershell/Terminal and e
 cp machine.example.json machine.json
 ```
  
+<br>
 
 ## 4. Preparing the builds
 
@@ -63,7 +65,7 @@ you won't need Unity installed to do these runs. The builds suffice.
 
 *Here, the Mac and Windows devices differ, so we have slightly different instructions for each.*
 
-
+<br>
 
 <details>
 <summary><b>Windows Build</b></summary>
@@ -115,6 +117,7 @@ Now your build is ready to go.
 
 </details>
 
+<br>
 
 ## 5. Filling in the rest of the machine.json
 
@@ -135,6 +138,7 @@ You can find the hardware specs in the following places:
 
 The numbers dont need quotes.
 
+<br>
 
 ## 6. Setting up the virtual environment
 
@@ -395,6 +399,7 @@ source venv/bin/activate
 - You're now setup. In step 7, we will start the real runs
 </details>
 
+<br>
 
 **Version Table**
   
@@ -409,6 +414,7 @@ source venv/bin/activate
 | tensorboard | whatever ml-agents installs | 2.14.1 |
 | setuptools | below 70 | below 70 |
 
+<br>
 
 ## 7. Getting into position and getting the run_plan
 
@@ -431,8 +437,6 @@ Set-ExecutionPolicy -Scope process -ExecutionPolicy Bypass
 ``` 
 </details>
 
-<br>
-
 
 <details>
 <summary><b>For Mac (Terminal)</b></summary>
@@ -442,6 +446,7 @@ source venv/bin/activate
 ```
 </details>
 
+<br>
 
 - Now we need to place a run_plan in the launcher folder. Those are the runs that will be executed by the data gathering pipeline.
 
@@ -460,6 +465,7 @@ source venv/bin/activate
 
 
 
+<br>
 
 ## 8. Starting the run
   
@@ -504,7 +510,7 @@ python launcher\launch.py --run
 - To continue later, use the same run_plan. Start again with:
 
 ```
-python launcher\launch.py --run --extend
+python launcher\launch.py --extend --run
 ```
 Runs that are finished are skipped, and the stopped run continues where it was.
 
@@ -543,7 +549,7 @@ caffeinate -i python launcher/launch.py --run
 - To continue later, use the same run_plan. Start again with:
 
 ```
-caffeinate -1 python launcher/launch.py --run --extend
+caffeinate -i python launcher/launch.py --extend --run
 ```
 Runs that are finished are skipped, and the stopped run continues where it was.
 
@@ -553,6 +559,7 @@ Runs that are finished are skipped, and the stopped run continues where it was.
 
 
 
+<br>
 
 ## 9. Collecting the results
 
@@ -569,7 +576,7 @@ python launcher\collect.py
 ```
 
 </details>
-<br>
+
 
 
 <details>
@@ -582,7 +589,7 @@ python launcher/collect.py
 
 </details>
 
-
+<br>
 
 - After executing `collect.py`, you should see something like:
 `Wrote 2 run(s) to data\group13_<yourname>.csv`
@@ -592,9 +599,11 @@ python launcher/collect.py
 - And just like that, you have done your own couple of runs
 
   
+<br>
 
-  ## 10. Common problems
-  ## Common problems
+## 10. Common problems
+
+
 
 These show some of the problems we have encountered, and how we fixed it.
 
